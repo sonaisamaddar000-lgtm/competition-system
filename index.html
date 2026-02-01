@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Competition Scoring System</title>
+<style>
+body { font-family: Arial; background:#f4f4f4; }
+.box { background:white; padding:15px; margin:15px; border-radius:8px; }
+button { padding:8px 12px; margin:5px; }
+.gold{background:gold;}
+.silver{background:silver;}
+.bronze{background:#cd7f32;}
+.tie{background:red;color:white;}
+</style>
+</head>
+<body>
+
+<h1>🏆 Competition Scoring System</h1>
+
+<button onclick="show('judge')">Judge</button>
+<button onclick="show('result')">Result</button>
+
+<div id="judge" class="box">
+<h2>Judge Scoring</h2>
+Candidate ID <input id="cid"><br><br>
+
+P1 <input type="number" id="p1" min="1" max="10"><br>
+P2 <input type="number" id="p2" min="1" max="10"><br>
+P3 <input type="number" id="p3" min="1" max="10"><br>
+P4 <input type="number" id="p4" min="1" max="10"><br>
+P5 <input type="number" id="p5" min="1" max="10"><br>
+P6 <input type="number" id="p6" min="1" max="10"><br><br>
+
+<button onclick="save()">Save Score</button>
+</div>
+
+<div id="result" class="box" style="display:none">
+<h2>Results</h2>
+<div id="output"></div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("scores")) || [];
+
+function save(){
+  let total =
+  +p1.value + +p2.value + +p3.value +
+  +p4.value + +p5.value + +p6.value;
+
+  data.push({id: cid.value, score: total});
+  localStorage.setItem("scores", JSON.stringify(data));
+  alert("Score saved");
+}
+
+function show(x){
+ document.getElementById("judge").style.display="none";
+ document.getElementById("result").style.display="none";
+ document.getElementById(x).style.display="block";
+ showResult();
+}
+
+function showResult(){
+ let html="";
+ data.sort((a,b)=>b.score-a.score);
+ data.forEach((d,i)=>{
+   let cls="blue";
+   if(i==0) cls="gold";
+   if(i==1) cls="silver";
+   if(i==2) cls="bronze";
+   if(i>0 && d.score==data[i-1].score) cls="tie";
+   html+=`<p class='${cls}'>${i+1}. ${d.id} - ${d.score}</p>`;
+ });
+ document.getElementById("output").innerHTML=html;
+}
+</script>
+
+</body>
+</html>
